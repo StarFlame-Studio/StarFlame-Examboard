@@ -108,7 +108,7 @@ import type { ExamConfigData } from '@/lib/types'
 import { buildSchedule } from '@/lib/schedule'
 import type { ScheduleRow } from '@/lib/schedule'
 import { clockParts, dateText, durationText, pad2, weekdayText } from '@/lib/clockText'
-import { serverNow, timeSourceLabel } from '@/lib/serverTime'
+import { examNow, serverNow, timeSourceLabel } from '@/lib/serverTime'
 import { settings } from '@/lib/settings'
 import { playChime } from '@/lib/chime'
 
@@ -116,6 +116,8 @@ const props = defineProps<{ config: ExamConfigData | null }>()
 const emit = defineEmits<{ exit: [] }>()
 
 const now = ref(serverNow())
+/** 考试判定时间：叠加了设置里的时间偏移，只影响考试状态与倒计时，不影响时钟 */
+const examTime = ref(examNow())
 const supportsP3 = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
   ? window.matchMedia('(color-gamut: p3)').matches
   : false
@@ -136,6 +138,7 @@ onMounted(() => {
   syncViewport()
   tick = window.setInterval(() => {
     now.value = serverNow()
+    examTime.value = examNow()
   }, 1000)
   window.addEventListener('resize', syncViewport)
   window.addEventListener('orientationchange', syncViewport)
@@ -174,7 +177,7 @@ const screenStyle = computed<Record<string, string>>(() => {
   }
 })
 
-const schedule = computed(() => buildSchedule(props.config, now.value.getTime()))
+const schedule = computed(() => buildSchedule(props.config, examTime.value.getTime()))
 
 const subText = computed(() => {
   const message = props.config?.message?.trim()

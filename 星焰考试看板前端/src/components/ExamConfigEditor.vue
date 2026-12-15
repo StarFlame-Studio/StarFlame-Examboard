@@ -172,7 +172,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import type { ExamConfigDraft } from '@/lib/types'
 import { formatExamTime, parseExamTime } from '@/lib/examTime'
-import { serverNow } from '@/lib/serverTime'
+import { examNow } from '@/lib/serverTime'
 
 const props = withDefaults(
   defineProps<{
@@ -243,7 +243,8 @@ function statusOf(start: string, end: string): string {
   const s = parseExamTime(start)
   const e = parseExamTime(end)
   if (!s || !e) return '待完善'
-  const now = serverNow().getTime()
+  // 与看板一致：偏移只影响考试开始/结束判断
+  const now = examNow().getTime()
   if (now >= e.ts) return '已结束'
   if (now >= s.ts) return '进行中'
   return '待开始'

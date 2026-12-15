@@ -27,14 +27,15 @@ export function dayLabel(ts: number): string {
   return (date.getMonth() + 1) + ' 月 ' + date.getDate() + ' 日 ' + (WEEKDAYS[date.getDay()] ?? '')
 }
 
-/** 毫秒差 → 中文时长，用于倒计时 */
+/** 毫秒差 → 中文时长，用于倒计时（精确到秒，逐秒刷新） */
 export function durationText(ms: number): string {
   const totalSeconds = Math.max(0, Math.floor(ms / 1000))
   const days = Math.floor(totalSeconds / 86400)
   const hours = Math.floor((totalSeconds % 86400) / 3600)
   const minutes = Math.floor((totalSeconds % 3600) / 60)
   const seconds = totalSeconds % 60
-  if (days > 0) return days + ' 天 ' + hours + ' 小时'
-  if (hours > 0) return hours + ' 小时 ' + pad2(minutes) + ' 分'
-  return pad2(minutes) + ':' + pad2(seconds)
+  if (days > 0) return days + ' 天 ' + pad2(hours) + ' 小时 ' + pad2(minutes) + ' 分 ' + pad2(seconds) + ' 秒'
+  if (hours > 0) return hours + ' 小时 ' + pad2(minutes) + ' 分 ' + pad2(seconds) + ' 秒'
+  if (minutes > 0) return minutes + ' 分 ' + pad2(seconds) + ' 秒'
+  return seconds + ' 秒'
 }

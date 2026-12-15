@@ -203,7 +203,7 @@
               <dd :title="sourceDisplay">{{ sourceDisplay }}</dd>
             </div>
             <div class="sync-fact">
-              <dt>当前偏移量</dt>
+              <dt>考试时间偏移</dt>
               <dd class="num">{{ offsetText }}</dd>
             </div>
             <div class="sync-fact">
@@ -259,7 +259,7 @@
                 <span class="step-value num">{{ signed(settings.timeOffsetSec) }}s</span>
                 <v-btn aria-label="增加时间偏移" icon="mdi-plus" size="28" variant="text" @click="step('timeOffsetSec', 0.05)" />
               </div>
-              <p class="tile-desc">正数提前，负数延后，范围 ±1800 秒</p>
+              <p class="tile-desc">只影响考试开始、结束判断，屏幕时钟仍显示真实时间；正数提前，负数延后，范围 ±1800 秒</p>
             </div>
 
             <div class="setting-tile">
@@ -352,10 +352,12 @@ const offsetText = computed(() => {
 })
 
 const autoOffsetDetail = computed(() => {
-  if (!settings.autoOffset) return '每天自动调整偏移量，增量可正可负'
+  if (!settings.autoOffset) return '每天自动调整考试时间偏移，增量可正可负；不影响屏幕时钟'
   const days = autoOffsetDays(statusNow.value)
   const value = signed(settings.autoOffsetSec) + ' 秒/天'
-  return days > 0 ? value + '，已累计 ' + days + ' 天（' + signed(currentAutoOffsetSec(statusNow.value)) + ' 秒）' : value + '，从今天开始累计'
+  return days > 0
+    ? value + '，已累计 ' + days + ' 天（' + signed(currentAutoOffsetSec(statusNow.value)) + ' 秒），仅影响考试时间'
+    : value + '，从今天开始累计，仅影响考试时间'
 })
 
 const sourceDisplay = computed(() => {

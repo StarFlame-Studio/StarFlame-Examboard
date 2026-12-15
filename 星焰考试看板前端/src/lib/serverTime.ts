@@ -2,6 +2,8 @@
  * 与星焰作业板 lib/serverTime.ts 同一套口径：
  * GET /public/time 取服务器时间，用请求中点抵消半程 RTT，本地时钟 + offset = 校准后时间。
  * 偏移量、自动同步与同步间隔读取看板设置，设置页可直接查看状态并手动同步。
+ * 注意：设置里的「时间偏移 / 自动偏移」只作用于考试开始、结束时间的判断（examNow），
+ * 屏幕时钟与日期始终使用校准后的真实时间（serverNow）。
  */
 import { reactive } from 'vue'
 import { effectiveTimeOffsetSec, onSettingsChange, settings } from './settings'
@@ -118,8 +120,13 @@ export function stopTimeSync(): void {
   started = false
 }
 
-/** 校准后的当前时间：服务器差值 + 用户手动/自动偏移 */
+/** 校准后的真实当前时间：只含服务器校时差值，不含用户偏移。时钟、日期展示用它 */
 export function serverNow(): Date {
+  return new Date(Date.now() + syncState.offsetMs)
+}
+
+/** 考试判定用时间：真实校时 + 用户手动/自动偏移，只影响考试开始、结束与倒计时 */
+export function examNow(): Date {
   return new Date(Date.now() + syncState.offsetMs + effectiveTimeOffsetSec() * 1000)
 }
 
