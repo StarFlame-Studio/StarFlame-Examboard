@@ -12,8 +12,8 @@
           <img class="brand-logo" src="/favicon.svg" alt="" />
         </span>
         <span class="brand-headings">
-          <span class="brand-overline">星焰考试看板</span>
-          <span class="brand-heading" :title="config?.examName || '考试看板'">{{ config?.examName || '考试看板' }}</span>
+          <span class="brand-overline" v-auto-scroll>星焰考试看板</span>
+          <span class="brand-heading" :title="config?.examName || '考试看板'" v-auto-scroll>{{ config?.examName || '考试看板' }}</span>
         </span>
       </div>
 
@@ -22,7 +22,7 @@
     <div class="screen-body">
       <p class="exam-notice" :title="subText">
         <v-icon :size="noticeIconSize">mdi-information-outline</v-icon>
-        <span class="notice-text">{{ subText }}</span>
+        <span class="notice-text" v-auto-scroll="{ axis: 'y' }">{{ subText }}</span>
       </p>
 
       <main class="screen-main">
@@ -33,7 +33,7 @@
               <div class="clock-time num">
                 <span>{{ clock.hh }}:{{ clock.mm }}</span><span class="clock-sec">:{{ clock.ss }}</span>
               </div>
-              <div class="clock-date">{{ dateLine }}</div>
+              <div class="clock-date" v-auto-scroll>{{ dateLine }}</div>
             </div>
           </section>
 
@@ -43,32 +43,36 @@
               <v-icon :size="titleIconSize">mdi-calendar-clock-outline</v-icon>
               <span>{{ nowInfo.title }}</span>
             </h2>
-            <dl class="kv">
+            <dl class="kv" v-auto-scroll="{ axis: 'y' }">
               <div class="kv-row">
                 <dt>{{ nowInfo.subjectLabel }}</dt>
-                <dd class="kv-strong">{{ nowInfo.subject }}</dd>
+                <dd class="kv-strong" v-auto-scroll>{{ nowInfo.subject }}</dd>
               </div>
               <div class="kv-row">
                 <dt>考试时间</dt>
-                <dd class="num">{{ nowInfo.range }}</dd>
+                <dd class="num" v-auto-scroll>{{ nowInfo.range }}</dd>
               </div>
               <div class="kv-row">
                 <dt>{{ nowInfo.remainLabel }}</dt>
-                <dd class="num">{{ nowInfo.remain }}</dd>
+                <dd class="num" v-auto-scroll>{{ nowInfo.remain }}</dd>
               </div>
             </dl>
             <div class="now-status" :class="'is-' + statusTone">
               <span class="status-dot" />
-              <span class="status-main">{{ statusMain }}</span>
-              <span v-if="statusHint" class="status-hint">· {{ statusHint }}</span>
+              <span class="status-text" v-auto-scroll>
+                <span class="status-main">{{ statusMain }}</span>
+                <span v-if="statusHint" class="status-hint">· {{ statusHint }}</span>
+              </span>
             </div>
           </section>
 
           <div class="corner-chips" aria-label="看板状态">
-            <span v-if="roomText" class="bar-chip room-chip">考场 {{ roomText }}</span>
+            <span v-if="roomText" class="bar-chip room-chip">
+              考场 <span class="bar-chip-text" v-auto-scroll>{{ roomText }}</span>
+            </span>
             <span class="bar-chip" :title="'时间来源：' + sourceLabel">
               <v-icon :size="chipIconSize">mdi-clock-check-outline</v-icon>
-              <span class="bar-chip-text">{{ sourceLabel }}</span>
+              <span class="bar-chip-text" v-auto-scroll>{{ sourceLabel }}</span>
             </span>
             <v-btn class="exit-btn" icon="mdi-fullscreen-exit" variant="text" aria-label="退出全屏" @click="exit" />
           </div>
@@ -89,9 +93,9 @@
           </div>
           <div v-else class="list-body" :style="{ '--rows': String(flatRows.length) }">
             <div v-for="row in flatRows" :key="row.startTs" class="srow" :class="'is-' + row.status">
-              <span class="s-date num">{{ row.showDate ? row.date : '' }}</span>
-              <span class="s-name" :title="row.name">{{ row.name }}</span>
-              <span class="s-time num">{{ row.range }}</span>
+              <span class="s-date num" v-auto-scroll>{{ row.showDate ? row.date : '' }}</span>
+              <span class="s-name" :title="row.name" v-auto-scroll>{{ row.name }}</span>
+              <span class="s-time num" v-auto-scroll>{{ row.range }}</span>
               <span class="s-tag">{{ tagOf(row) }}</span>
             </div>
           </div>
@@ -111,6 +115,7 @@ import { clockParts, dateText, durationText, pad2, weekdayText } from '@/lib/clo
 import { examNow, serverNow, timeSourceLabel } from '@/lib/serverTime'
 import { settings } from '@/lib/settings'
 import { playChime } from '@/lib/chime'
+import { autoScroll as vAutoScroll } from '@/lib/autoScroll'
 
 const props = defineProps<{ config: ExamConfigData | null }>()
 const emit = defineEmits<{ exit: [] }>()
@@ -406,7 +411,6 @@ function exit(): void {
   color: var(--text-2);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .brand-heading {
@@ -416,7 +420,6 @@ function exit(): void {
   color: var(--text-1);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
   max-width: calc(var(--uvw) * 48);
 }
 
@@ -439,7 +442,6 @@ function exit(): void {
 
 .bar-chip-text {
   overflow: hidden;
-  text-overflow: ellipsis;
   max-width: 12em;
 }
 
@@ -493,9 +495,9 @@ function exit(): void {
 }
 
 .notice-text {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  display: block;
+  /* 固定两行高度：超出的提醒文案不再被 line-clamp 截掉，交给 v-auto-scroll 纵向滚动 */
+  max-height: 3em;
   overflow: hidden;
   word-break: break-word;
 }
@@ -580,7 +582,6 @@ function exit(): void {
   color: var(--text-3);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* 当前考试信息 */
@@ -648,7 +649,6 @@ function exit(): void {
   color: var(--text-1);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .kv .kv-strong {
@@ -659,10 +659,10 @@ function exit(): void {
 .now-status {
   margin-top: auto;
   align-self: flex-start;
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 0.55em;
-  max-width: 100%;
   padding: 0.5em 0.95em;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--r-pill);
@@ -671,7 +671,13 @@ function exit(): void {
   font-weight: 600;
   color: var(--text-2);
   white-space: nowrap;
+}
+
+/* 状态文字可整体滚动，圆点保持固定不动 */
+.status-text {
+  min-width: 0;
   overflow: hidden;
+  white-space: nowrap;
 }
 
 .status-dot {
@@ -684,8 +690,8 @@ function exit(): void {
 
 .status-main,
 .status-hint {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 .status-hint {
@@ -852,7 +858,6 @@ function exit(): void {
   color: var(--text-1);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .s-name {
@@ -863,7 +868,6 @@ function exit(): void {
   color: var(--text-1);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .s-time {
@@ -871,7 +875,16 @@ function exit(): void {
   color: var(--text-2);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+/* v-auto-scroll：滚动条不显示，避免看板出现灰色条 */
+.auto-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.auto-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .s-tag {
