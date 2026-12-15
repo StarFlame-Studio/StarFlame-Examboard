@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="星焰考试看板 标志方案八 计时盘">
+  <defs>
+    <linearGradient id="c8-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241d17"/><stop offset="1" stop-color="#16130f"/>
+    </linearGradient>
+    <radialGradient id="c8-glow" cx="50%" cy="52%" r="56%">
+      <stop offset="0" stop-color="#ff8a1f" stop-opacity=".16"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c8-ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc46b"/><stop offset=".6" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ff7a12"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#c8-bg)"/>
+  <rect x="1" y="1" width="510" height="510" rx="111" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+  <rect width="512" height="512" rx="112" fill="url(#c8-glow)"/>
+  <rect x="232" y="94" width="48" height="46" rx="15" fill="#f6f1ea" fill-opacity=".9"/>
+  <rect x="248" y="136" width="16" height="28" fill="#f6f1ea" fill-opacity=".9"/>
+  <circle cx="256" cy="280" r="122" fill="#1b1612" stroke="#f6f1ea" stroke-opacity=".82" stroke-width="16"/>
+  <path d="M256 158 A122 122 0 0 1 378 280" fill="none" stroke="url(#c8-ink)" stroke-width="16" stroke-linecap="round"/>
+  <g stroke="#f6f1ea" stroke-opacity=".7" stroke-width="8" stroke-linecap="round">
+    <line x1="256" y1="170" x2="256" y2="184"/>
+    <line x1="366" y1="280" x2="352" y2="280"/>
+    <line x1="256" y1="390" x2="256" y2="376"/>
+    <line x1="146" y1="280" x2="160" y2="280"/>
+  </g>
+  <line x1="256" y1="280" x2="296" y2="212" stroke="url(#c8-ink)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="256" cy="280" r="18" fill="#f6f1ea"/>
+  <circle cx="256" cy="280" r="8" fill="#ff8a1f"/>
+</svg>

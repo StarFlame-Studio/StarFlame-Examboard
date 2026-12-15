@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>星焰考试看板 · 09 优化方案</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:48px 60px 52px;background:radial-gradient(120% 90% at 50% -10%,#2a2119 0%,#16130f 58%,#12100c 100%);color:#f6f1ea;font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.kicker{font-size:13px;letter-spacing:.18em;color:#ffb35c;font-weight:600}
+h1{margin:10px 0 8px;font-size:38px;line-height:1.1;letter-spacing:-.01em;font-weight:700}
+.sub{margin:0;color:#9b8f83;font-size:14px;line-height:1.7;max-width:1080px}
+.mock{margin-top:22px;display:flex;align-items:center;gap:14px;background:#211c17;border:1px solid #322a22;border-radius:16px;padding:12px 18px;width:fit-content}
+.mock img{width:38px;height:38px;border-radius:10px;display:block}
+.mock .t{font-size:15px;font-weight:700;line-height:1.2}
+.mock .s{font-size:10.5px;color:#9b8f83;letter-spacing:.14em}
+.grid{margin-top:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.card{border-radius:22px;padding:18px 18px 16px;background:rgba(30,30,30,.4);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07)}
+.head{display:flex;align-items:baseline;gap:10px}
+.num{font-size:11px;letter-spacing:.16em;color:#ffb35c;font-weight:700}
+.name{font-size:16px;font-weight:650;margin:0}
+.big{margin-top:12px;width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.big img{width:78%;height:78%;display:block}
+.sizes{display:flex;align-items:flex-end;gap:10px;margin-top:12px;color:#7c7268;font-size:10px}
+.sizes .s{display:flex;flex-direction:column;align-items:center;gap:4px}
+.note{color:#9b8f83;font-size:12px;line-height:1.65;margin:12px 0 0}
+.tag{display:inline-block;margin-top:10px;font-size:10.5px;color:#d8cfc4;border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:3px 9px}
+.foot{margin-top:22px;color:#6f655b;font-size:12px;display:flex;justify-content:space-between}
+</style></head><body>
+<div class="kicker">STARFLAME · EXAM BOARD · 09 REFINEMENTS</div>
+<h1>09 答题卡的四个优化方向</h1>
+<p class="sub">保持同一颗星、同一支 45° 铅笔、同一块深色砖，只动答题卡本身：纸面实不实、要不要折角、加不加机读定位条、卡是竖是横。先看它在看板顶栏里的样子，再看四个方向。</p>
+
+<div class="mock"><img src="concept-15.svg" alt=""><div><div class="t">星焰考试看板</div><div class="s">STARFLAME · EXAM BOARD</div></div></div>
+
+<div class="grid">
+  <div class="card"><div class="head"><span class="num">09</span><h2 class="name">现状</h2></div>
+    <div class="big"><img src="concept-9.svg" alt=""></div>
+    <div class="sizes"><div class="s"><img src="concept-9.svg" width="48"><span>48</span></div><div class="s"><img src="concept-9.svg" width="32"><span>32</span></div><div class="s"><img src="concept-9.svg" width="16"><span>16</span></div></div>
+    <p class="note">半透明卡，最轻、最融背景；16px 时纸面偏灰。</p><span class="tag">基准</span></div>
+
+  <div class="card"><div class="head"><span class="num">12</span><h2 class="name">定位条</h2></div>
+    <div class="big"><img src="concept-12.svg" alt=""></div>
+    <div class="sizes"><div class="s"><img src="concept-12.svg" width="48"><span>48</span></div><div class="s"><img src="concept-12.svg" width="32"><span>32</span></div><div class="s"><img src="concept-12.svg" width="16"><span>16</span></div></div>
+    <p class="note">实底卡 + 左边三道机读定位条，最像真答题卡；细节也最多。</p><span class="tag">语义最强</span></div>
+
+  <div class="card"><div class="head"><span class="num">13</span><h2 class="name">折角</h2></div>
+    <div class="big"><img src="concept-13.svg" alt=""></div>
+    <div class="sizes"><div class="s"><img src="concept-13.svg" width="48"><span>48</span></div><div class="s"><img src="concept-13.svg" width="32"><span>32</span></div><div class="s"><img src="concept-13.svg" width="16"><span>16</span></div></div>
+    <p class="note">右上折角，纸感最足，像一张刚翻开的卷子；折角在 24px 以下会糊。</p><span class="tag">纸感</span></div>
+
+  <div class="card"><div class="head"><span class="num">15</span><h2 class="name">实底</h2></div>
+    <div class="big"><img src="concept-15.svg" alt=""></div>
+    <div class="sizes"><div class="s"><img src="concept-15.svg" width="48"><span>48</span></div><div class="s"><img src="concept-15.svg" width="32"><span>32</span></div><div class="s"><img src="concept-15.svg" width="16"><span>16</span></div></div>
+    <p class="note">只把纸面做实、墨色加深，构图一点没动；16px 最清楚，改动最小。</p><span class="tag">最稳</span></div>
+
+  <div class="card"><div class="head"><span class="num">14</span><h2 class="name">横版</h2></div>
+    <div class="big"><img src="concept-14.svg" alt=""></div>
+    <div class="sizes"><div class="s"><img src="concept-14.svg" width="48"><span>48</span></div><div class="s"><img src="concept-14.svg" width="32"><span>32</span></div><div class="s"><img src="concept-14.svg" width="16"><span>16</span></div></div>
+    <p class="note">卡横过来，涂卡点排成一行；构图差别最大，但更像表格/票根。</p><span class="tag">最激进</span></div>
+</div>
+
+<div class="foot"><span>星焰考试看板 · 09 优化</span><span>矢量 SVG · 同一颗星 / 同一支笔 / 同一套橙金渐变</span></div>
+</body></html>

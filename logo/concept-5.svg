@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="星焰考试看板 标志方案五 焰印">
+  <defs>
+    <linearGradient id="c5-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241d17"/><stop offset="1" stop-color="#16130f"/>
+    </linearGradient>
+    <radialGradient id="c5-glow" cx="50%" cy="48%" r="56%">
+      <stop offset="0" stop-color="#ff8a1f" stop-opacity=".18"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c5-seal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a1f"/><stop offset=".55" stop-color="#e8552f"/><stop offset="1" stop-color="#c33d1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#c5-bg)"/>
+  <rect x="1" y="1" width="510" height="510" rx="111" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+  <rect width="512" height="512" rx="112" fill="url(#c5-glow)"/>
+  <g transform="rotate(-4 256 256)">
+    <rect x="100" y="100" width="312" height="312" rx="58" fill="url(#c5-seal)"/>
+    <rect x="120" y="120" width="272" height="272" rx="44" fill="none" stroke="#fff6e8" stroke-opacity=".4" stroke-width="6"/>
+    <path d="M256 192 C262 222 272 238 284 250 C298 264 304 280 304 298 C304 324 284 342 256 342 C228 342 208 324 208 298 C208 276 219 260 233 248 C231 270 237 282 245 286 C241 264 248 220 256 192 Z" fill="#fff6e8"/>
+    <circle cx="374" cy="148" r="9" fill="#16130f" fill-opacity=".45"/>
+  </g>
+</svg>

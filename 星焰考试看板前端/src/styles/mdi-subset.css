@@ -1,0 +1,323 @@
+/* 由 scripts/build-mdi-subset.py 生成，请勿手改：只包含实际用到的图标字形 */
+@font-face {
+  font-family: "Material Design Icons";
+  src: url("../assets/fonts/mdi-subset.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.mdi::before,
+.mdi-set {
+  display: inline-block;
+  font: normal normal normal 24px/1 "Material Design Icons";
+  font-size: inherit;
+  text-rendering: auto;
+  line-height: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mdi-account-group-outline::before {
+  content: "\F0B58";
+}
+.mdi-alert::before {
+  content: "\F0026";
+}
+.mdi-alert-circle::before {
+  content: "\F0028";
+}
+.mdi-alphabetical::before {
+  content: "\F002C";
+}
+.mdi-arrow-down::before {
+  content: "\F0045";
+}
+.mdi-arrow-left::before {
+  content: "\F004D";
+}
+.mdi-arrow-right::before {
+  content: "\F0054";
+}
+.mdi-arrow-up::before {
+  content: "\F005D";
+}
+.mdi-atom::before {
+  content: "\F0768";
+}
+.mdi-backspace::before {
+  content: "\F006E";
+}
+.mdi-bank-outline::before {
+  content: "\F0E80";
+}
+.mdi-book-multiple::before {
+  content: "\F00BB";
+}
+.mdi-book-open-page-variant::before {
+  content: "\F05DA";
+}
+.mdi-book-outline::before {
+  content: "\F0B64";
+}
+.mdi-cached::before {
+  content: "\F00E8";
+}
+.mdi-calendar::before {
+  content: "\F00ED";
+}
+.mdi-calendar-blank::before {
+  content: "\F00EE";
+}
+.mdi-calendar-check::before {
+  content: "\F00EF";
+}
+.mdi-calendar-clock-outline::before {
+  content: "\F16E1";
+}
+.mdi-calendar-text::before {
+  content: "\F00F5";
+}
+.mdi-calendar-today::before {
+  content: "\F00F6";
+}
+.mdi-check::before {
+  content: "\F012C";
+}
+.mdi-check-circle::before {
+  content: "\F05E0";
+}
+.mdi-check-circle-outline::before {
+  content: "\F05E1";
+}
+.mdi-check-decagram::before {
+  content: "\F0791";
+}
+.mdi-checkbox-blank-outline::before {
+  content: "\F0131";
+}
+.mdi-checkbox-marked::before {
+  content: "\F0132";
+}
+.mdi-chevron-down::before {
+  content: "\F0140";
+}
+.mdi-chevron-left::before {
+  content: "\F0141";
+}
+.mdi-chevron-right::before {
+  content: "\F0142";
+}
+.mdi-chevron-up::before {
+  content: "\F0143";
+}
+.mdi-circle::before {
+  content: "\F0765";
+}
+.mdi-circle-small::before {
+  content: "\F09DF";
+}
+.mdi-clock-check-outline::before {
+  content: "\F0FA9";
+}
+.mdi-clock-end::before {
+  content: "\F0151";
+}
+.mdi-clock-outline::before {
+  content: "\F0150";
+}
+.mdi-clock-start::before {
+  content: "\F0155";
+}
+.mdi-close::before {
+  content: "\F0156";
+}
+.mdi-close-circle::before {
+  content: "\F0159";
+}
+.mdi-cloud-download::before {
+  content: "\F0162";
+}
+.mdi-cloud-upload::before {
+  content: "\F0167";
+}
+.mdi-code-json::before {
+  content: "\F0626";
+}
+.mdi-cog-outline::before {
+  content: "\F08BB";
+}
+.mdi-content-copy::before {
+  content: "\F018F";
+}
+.mdi-content-paste::before {
+  content: "\F0192";
+}
+.mdi-content-save::before {
+  content: "\F0193";
+}
+.mdi-delete::before {
+  content: "\F01B4";
+}
+.mdi-dots-horizontal-circle-outline::before {
+  content: "\F0B8D";
+}
+.mdi-download::before {
+  content: "\F01DA";
+}
+.mdi-earth::before {
+  content: "\F01E7";
+}
+.mdi-eye::before {
+  content: "\F0208";
+}
+.mdi-eyedropper::before {
+  content: "\F020A";
+}
+.mdi-file-upload-outline::before {
+  content: "\F0A4E";
+}
+.mdi-flask-outline::before {
+  content: "\F0096";
+}
+.mdi-format-list-bulleted::before {
+  content: "\F0279";
+}
+.mdi-fullscreen::before {
+  content: "\F0293";
+}
+.mdi-fullscreen-exit::before {
+  content: "\F0294";
+}
+.mdi-function-variant::before {
+  content: "\F0871";
+}
+.mdi-home-city::before {
+  content: "\F0D15";
+}
+.mdi-import::before {
+  content: "\F02FA";
+}
+.mdi-information::before {
+  content: "\F02FC";
+}
+.mdi-information-outline::before {
+  content: "\F02FD";
+}
+.mdi-keyboard-return::before {
+  content: "\F0311";
+}
+.mdi-keyboard-space::before {
+  content: "\F1050";
+}
+.mdi-leaf::before {
+  content: "\F032A";
+}
+.mdi-link-variant::before {
+  content: "\F0339";
+}
+.mdi-loading::before {
+  content: "\F0772";
+}
+.mdi-magnify::before {
+  content: "\F0349";
+}
+.mdi-menu::before {
+  content: "\F035C";
+}
+.mdi-menu-down::before {
+  content: "\F035D";
+}
+.mdi-menu-right::before {
+  content: "\F035F";
+}
+.mdi-minus::before {
+  content: "\F0374";
+}
+.mdi-minus-box::before {
+  content: "\F0375";
+}
+.mdi-monitor::before {
+  content: "\F0379";
+}
+.mdi-monitor-eye::before {
+  content: "\F13B4";
+}
+.mdi-page-first::before {
+  content: "\F0600";
+}
+.mdi-page-last::before {
+  content: "\F0601";
+}
+.mdi-palette::before {
+  content: "\F03D8";
+}
+.mdi-paperclip::before {
+  content: "\F03E2";
+}
+.mdi-pause::before {
+  content: "\F03E4";
+}
+.mdi-pencil::before {
+  content: "\F03EB";
+}
+.mdi-play::before {
+  content: "\F040A";
+}
+.mdi-plus::before {
+  content: "\F0415";
+}
+.mdi-radiobox-blank::before {
+  content: "\F043D";
+}
+.mdi-radiobox-marked::before {
+  content: "\F043E";
+}
+.mdi-refresh::before {
+  content: "\F0450";
+}
+.mdi-restore::before {
+  content: "\F099B";
+}
+.mdi-server-network::before {
+  content: "\F048D";
+}
+.mdi-star::before {
+  content: "\F04CE";
+}
+.mdi-star-half-full::before {
+  content: "\F04D0";
+}
+.mdi-star-outline::before {
+  content: "\F04D2";
+}
+.mdi-sync::before {
+  content: "\F04E6";
+}
+.mdi-television-play::before {
+  content: "\F0ECF";
+}
+.mdi-text-box-outline::before {
+  content: "\F09ED";
+}
+.mdi-tune-variant::before {
+  content: "\F1542";
+}
+.mdi-unfold-more-horizontal::before {
+  content: "\F054F";
+}
+.mdi-volume-high::before {
+  content: "\F057E";
+}
+.mdi-volume-low::before {
+  content: "\F057F";
+}
+.mdi-volume-medium::before {
+  content: "\F0580";
+}
+.mdi-volume-variant-off::before {
+  content: "\F0E08";
+}
+.mdi-web::before {
+  content: "\F059F";
+}

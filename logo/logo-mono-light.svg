@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="星焰考试看板 标志 单色">
+  <g fill="none" stroke="#F6F1EA" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="17.8" y="21.3" width="30.2" height="34.7" rx="4.5"/>
+    <circle cx="25" cy="30.2" r="2.4"/>
+    <circle cx="25" cy="38.6" r="2.4"/>
+    <circle cx="25" cy="47" r="2.4"/>
+  </g>
+  <g fill="#F6F1EA">
+    <rect x="31.4" y="29.2" width="11.6" height="2.3" rx="1.15"/>
+    <rect x="31.4" y="37.6" width="11.6" height="2.3" rx="1.15"/>
+    <rect x="31.4" y="46" width="11.6" height="2.3" rx="1.15"/>
+    <path d="M14.5 7.3c.74 5.37 2.59 7.22 7.96 7.96-5.37.74-7.22 2.59-7.96 7.96-.74-5.37-2.59-7.22-7.96-7.96 5.37-.74 7.22-2.59 7.96-7.96z"/>
+  </g>
+  <g transform="translate(50.7 48.2) rotate(45)">
+    <rect x="-2.2" y="-12" width="4.4" height="14" rx="2.2" fill="none" stroke="#F6F1EA" stroke-width="2.2"/>
+    <path d="M-2.2 2 L0 9.6 L2.2 2 Z" fill="#F6F1EA"/>
+  </g>
+</svg>
