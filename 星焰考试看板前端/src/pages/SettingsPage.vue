@@ -54,15 +54,15 @@
               <div class="slider-scale"><span>50%</span><span>100%</span><span>200%</span></div>
             </div>
 
-            <div class="setting-tile switch-tile">
-              <div>
+            <div class="setting-tile tile-full">
+              <div class="tile-top">
                 <span class="tile-label">大时钟模式</span>
-                <p class="tile-desc">隐藏时钟右侧提示，仅保留更大的时间</p>
+                <v-switch v-model="settings.bigClock" color="primary" density="compact" hide-details inset />
               </div>
-              <v-switch v-model="settings.bigClock" color="primary" density="compact" hide-details inset />
+              <p class="tile-desc">隐藏时钟右侧提示，仅保留更大的时间</p>
             </div>
 
-            <div class="setting-tile" :class="{ 'is-muted': !settings.bigClock }">
+            <div class="setting-tile tile-full" :class="{ 'is-muted': !settings.bigClock }">
               <div class="tile-top">
                 <span class="tile-label">大时钟字号</span>
                 <span class="tile-value num">{{ settings.clockScale.toFixed(2) }}×</span>
@@ -102,32 +102,32 @@
               <p class="tile-desc">控制信息卡片的间距与留白</p>
             </div>
 
-            <div class="setting-tile switch-tile">
-              <div>
+            <div class="setting-tile tile-full">
+              <div class="tile-top">
                 <span class="tile-label">考试信息大字号</span>
-                <p class="tile-desc">放大当前考试信息的主要文字</p>
+                <v-switch v-model="settings.largeExamInfo" color="primary" density="compact" hide-details inset />
               </div>
-              <v-switch v-model="settings.largeExamInfo" color="primary" density="compact" hide-details inset />
+              <p class="tile-desc">放大当前考试信息的主要文字</p>
             </div>
 
-            <div class="setting-tile switch-tile">
-              <div>
+            <div class="setting-tile tile-full">
+              <div class="tile-top">
                 <span class="tile-label">HDR 高亮提醒</span>
-                <p class="tile-desc">提醒文字使用 P3 高亮，显示器支持时生效</p>
-                <span class="tile-foot">{{ supportsP3 ? '当前显示器支持 P3' : '当前显示器未报告 P3' }}</span>
+                <v-switch v-model="settings.hdrHighlight" color="primary" density="compact" hide-details inset />
               </div>
-              <v-switch v-model="settings.hdrHighlight" color="primary" density="compact" hide-details inset />
+              <p class="tile-desc">提醒文字使用 P3 高亮，显示器支持时生效</p>
+              <span class="tile-foot">{{ supportsP3 ? '当前显示器支持 P3' : '当前显示器未报告 P3' }}</span>
             </div>
 
-            <div class="setting-tile switch-tile tile-full">
-              <div>
+            <div class="setting-tile tile-full">
+              <div class="tile-top">
                 <span class="tile-label">提醒铃声</span>
-                <p class="tile-desc">彩色提醒亮起时播放铃声</p>
+                <div class="bell-controls">
+                  <v-btn size="small" variant="text" @click="playBell">试听</v-btn>
+                  <v-switch v-model="settings.reminderBell" color="primary" density="compact" hide-details inset />
+                </div>
               </div>
-              <div class="bell-controls">
-                <v-btn size="small" variant="text" @click="playBell">试听</v-btn>
-                <v-switch v-model="settings.reminderBell" color="primary" density="compact" hide-details inset />
-              </div>
+              <p class="tile-desc">彩色提醒亮起时播放铃声</p>
             </div>
           </div>
         </article>
@@ -140,12 +140,12 @@
           </header>
 
           <div class="tile-grid">
-            <div class="setting-tile switch-tile tile-full">
-              <div>
+            <div class="setting-tile tile-full">
+              <div class="tile-top">
                 <span class="tile-label">自动重回看板</span>
-                <p class="tile-desc">考试进行中退出看板后，到点自动回到全屏看板</p>
+                <v-switch v-model="settings.reenterEnabled" color="primary" density="compact" hide-details inset />
               </div>
-              <v-switch v-model="settings.reenterEnabled" color="primary" density="compact" hide-details inset />
+              <p class="tile-desc">考试进行中退出看板后，到点自动回到全屏看板</p>
             </div>
 
             <div class="setting-tile tile-full" :class="{ 'is-muted': !settings.reenterEnabled }">
@@ -584,6 +584,16 @@ onBeforeUnmount(() => {
   opacity: 0.65;
 }
 
+/* 禁用状态下的滑块仍要看得见：主题的 surface 色与卡片底色相近，会直接消失 */
+.setting-tile.is-muted :deep(.v-slider-track__background) {
+  background: rgba(31, 27, 24, 0.14);
+}
+
+.setting-tile.is-muted :deep(.v-slider-thumb__surface) {
+  background: var(--bg-card);
+  border: 1px solid rgba(31, 27, 24, 0.2);
+}
+
 .tile-top {
   display: flex;
   align-items: center;
@@ -620,17 +630,6 @@ onBeforeUnmount(() => {
   color: var(--text-3);
   font-size: 0.75rem;
   line-height: 1.4;
-}
-
-.switch-tile {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.switch-tile > div:first-child {
-  min-width: 0;
 }
 
 .bell-controls {
@@ -783,10 +782,6 @@ onBeforeUnmount(() => {
   .tile-grid,
   .sync-config-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .switch-tile {
-    flex-direction: row;
   }
 
   .density-toggle :deep(.v-btn) {

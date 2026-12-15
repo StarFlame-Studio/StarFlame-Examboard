@@ -62,18 +62,18 @@
               <v-chip size="x-small" variant="tonal">{{ statusOf(info.start, info.end) }}</v-chip>
             </v-card-title>
             <v-card-text>
-              <div class="d-flex align-center mb-2">
-                <v-icon class="mr-2" color="success" size="small">mdi-clock-start</v-icon>
-                <div>
-                  <div class="text-caption text-medium-emphasis">开始时间</div>
-                  <div class="text-body-1 font-weight-medium text-success">{{ display(info.start) }}</div>
+              <div class="mb-2">
+                <div class="text-caption text-medium-emphasis">开始时间</div>
+                <div class="d-flex align-center">
+                  <v-icon class="mr-2" color="success" size="small">mdi-clock-start</v-icon>
+                  <span class="text-body-1 font-weight-medium text-success">{{ display(info.start) }}</span>
                 </div>
               </div>
-              <div class="d-flex align-center">
-                <v-icon class="mr-2" color="error" size="small">mdi-clock-end</v-icon>
-                <div>
-                  <div class="text-caption text-medium-emphasis">结束时间</div>
-                  <div class="text-body-1 font-weight-medium text-error">{{ display(info.end) }}</div>
+              <div>
+                <div class="text-caption text-medium-emphasis">结束时间</div>
+                <div class="d-flex align-center">
+                  <v-icon class="mr-2" color="error" size="small">mdi-clock-end</v-icon>
+                  <span class="text-body-1 font-weight-medium text-error">{{ display(info.end) }}</span>
                 </div>
               </div>
             </v-card-text>
@@ -115,7 +115,7 @@
       </v-row>
 
       <div class="d-flex align-center mb-3">
-        <div class="text-subtitle-1 font-weight-bold">
+        <div class="text-subtitle-1 font-weight-bold d-flex align-center">
           <v-icon class="mr-1" size="small">mdi-book-multiple</v-icon>
           考试安排（{{ draft.rows.length }} 堂）
         </div>
