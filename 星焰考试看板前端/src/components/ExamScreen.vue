@@ -1,7 +1,7 @@
 <template>
   <div
     class="exam-screen v-theme--dark"
-    :class="['density-' + settings.density, { 'is-big-clock': settings.bigClock, 'is-large-info': settings.largeExamInfo, 'is-high-scale': settings.uiScale > 160, 'is-hdr': settings.hdrHighlight && supportsP3 }]"
+    :class="['density-' + settings.density, { 'is-big-clock': settings.bigClock, 'is-large-info': settings.largeExamInfo, 'is-high-scale': highScale, 'is-hdr': settings.hdrHighlight && supportsP3 }]"
     :style="screenStyle"
   >
     <div class="screen-scale">
@@ -116,6 +116,7 @@ import { examNow, serverNow, timeSourceLabel } from '@/lib/serverTime'
 import { settings } from '@/lib/settings'
 import { playChime } from '@/lib/chime'
 import { autoScroll as vAutoScroll } from '@/lib/autoScroll'
+import { autoScaleForViewport } from '@/lib/resolution'
 
 const props = defineProps<{ config: ExamConfigData | null }>()
 const emit = defineEmits<{ exit: [] }>()
@@ -167,13 +168,17 @@ const dateLine = computed(() => dateText(now.value) + ' ' + weekdayText(now.valu
 const sourceLabel = computed(() => timeSourceLabel())
 
 /**
- * 2K/4K 屏按 1920×1080 设计稿等比放大，避免固定 px 上限让字号显得过小。
- * 小屏保持 1 倍，仍由现有响应式布局处理。
+ * 按屏幕分辨率自动适配默认缩放：1080p 及以下 1 倍，4K 1.4 倍（140%），
+ * 中间按设计稿比例线性过渡；设置里的界面缩放再叠加上去。
  */
-const resolutionScale = computed(() => Math.max(1, Math.min(viewport.value.w / 1920, viewport.value.h / 1080)))
+const resolutionScale = computed(() => autoScaleForViewport(viewport.value.w, viewport.value.h))
+/** 实际生效的缩放：界面缩放 × 分辨率默认缩放 */
+const effectiveScale = computed(() => (settings.uiScale / 100) * resolutionScale.value)
+/** 实际缩放超过 160% 时收紧列表与状态条字号，避免内容溢出 */
+const highScale = computed(() => effectiveScale.value > 1.6)
 
 const screenStyle = computed<Record<string, string>>(() => {
-  const scale = (settings.uiScale / 100) * resolutionScale.value
+  const scale = effectiveScale.value
   return {
     '--ui-scale': String(scale),
     '--ui-inv': String(1 / scale),

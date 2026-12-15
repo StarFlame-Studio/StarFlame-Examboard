@@ -47,11 +47,12 @@
 
             <div class="setting-tile">
               <div class="tile-top">
-                <span class="tile-label">默认界面缩放</span>
+                <span class="tile-label">界面缩放</span>
                 <span class="tile-value num">{{ settings.uiScale }}%</span>
               </div>
               <v-slider v-model="settings.uiScale" :max="200" :min="50" :step="5" color="primary" density="compact" hide-details thumb-size="28" />
               <div class="slider-scale"><span>50%</span><span>100%</span><span>200%</span></div>
+              <p class="tile-desc">看板会按屏幕分辨率自动适配默认缩放（4K 为 140%），此处可在此基础上再手动调整</p>
             </div>
 
             <div class="setting-tile tile-full">
