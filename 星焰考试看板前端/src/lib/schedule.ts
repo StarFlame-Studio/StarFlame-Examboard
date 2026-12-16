@@ -57,7 +57,8 @@ export function buildSchedule(config: ExamConfigData | null, nowTs: number): Sch
     } else if (nowTs >= row.startTs) {
       row.status = 'now'
       row.remain = row.endTs - nowTs
-    } else if (next && row === next) {
+    } else if (next && row === next && !current) {
+      // 有科目正在进行时不高亮下一科目；当前科目结束后再高亮
       row.status = 'next'
       row.remain = row.startTs - nowTs
     } else {
