@@ -23,14 +23,14 @@ export function playDing(volume = 1): void {
   if (!level) return
   if (audio.state === 'suspended') void audio.resume().catch(() => {})
   const at = audio.currentTime + 0.02
-  // 主音 1000Hz + 泛音 2000Hz，0.8 秒保持后收尾，避免指数衰减过快听不清
+  // 主音 1000Hz + 泛音 2000Hz，0.75 秒总长，避免指数衰减过快听不清
   const gain = audio.createGain()
   gain.gain.setValueAtTime(0.0001, at)
-  gain.gain.exponentialRampToValueAtTime(0.55 * level, at + 0.01)
-  gain.gain.setValueAtTime(0.55 * level, at + 0.55)
+  gain.gain.exponentialRampToValueAtTime(0.45 * level, at + 0.01)
+  gain.gain.setValueAtTime(0.45 * level, at + 0.55)
   gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.75)
   gain.connect(audio.destination)
-  for (const [freq, levelMul] of [[1000, 1], [2000, 0.25]] as const) {
+  for (const [freq, levelMul] of [[1000, 1], [2000, 0.2]] as const) {
     const osc = audio.createOscillator()
     const partial = audio.createGain()
     osc.type = 'sine'
