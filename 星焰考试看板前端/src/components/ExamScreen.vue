@@ -76,7 +76,31 @@
               <v-icon :size="chipIconSize">mdi-clock-check-outline</v-icon>
               <span class="bar-chip-text" v-auto-scroll>{{ sourceLabel }}</span>
             </span>
-            <v-btn class="exit-btn" icon="mdi-fullscreen-exit" variant="text" aria-label="退出全屏" @click="exit" />
+            <v-btn
+              class="exit-btn"
+              :class="{ 'is-holding': exitHolding }"
+              icon="mdi-fullscreen-exit"
+              variant="text"
+              aria-label="长按 3 秒退出全屏"
+              title="长按 3 秒退出全屏"
+              @pointerdown="startExitHold"
+              @pointerup="cancelExitHold"
+              @pointerleave="cancelExitHold"
+              @pointercancel="cancelExitHold"
+              @keydown.space="startExitHold"
+              @keydown.enter="startExitHold"
+              @keyup.space="cancelExitHold"
+              @keyup.enter="cancelExitHold"
+              @blur="cancelExitHold"
+              @contextmenu.prevent
+            >
+              <span
+                v-if="exitHolding"
+                class="exit-ring"
+                :style="{ '--exit-angle': exitAngle + 'deg' }"
+                aria-hidden="true"
+              ></span>
+            </v-btn>
           </div>
         </div>
 
@@ -161,6 +185,7 @@ watch(
 
 onBeforeUnmount(() => {
   if (tick) window.clearInterval(tick)
+  clearExitHold()
   window.removeEventListener('resize', syncViewport)
   window.removeEventListener('orientationchange', syncViewport)
 })
@@ -298,8 +323,43 @@ function tagOf(row: { status: string }): string {
   return '未开始'
 }
 
-function exit(): void {
-  emit('exit')
+const EXIT_HOLD_MS = 3000
+const exitHolding = ref(false)
+const exitAngle = ref(0)
+let exitRaf: number | undefined
+let exitStart = 0
+
+function clearExitHold(): void {
+  if (exitRaf !== undefined) {
+    window.cancelAnimationFrame(exitRaf)
+    exitRaf = undefined
+  }
+  exitHolding.value = false
+  exitAngle.value = 0
+}
+
+function startExitHold(e?: Event): void {
+  if (e instanceof PointerEvent && e.pointerType === 'mouse' && e.button !== 0) return
+  if (exitRaf !== undefined) return
+  exitHolding.value = true
+  exitStart = performance.now()
+  const step = (t: number) => {
+    const ratio = Math.min(1, (t - exitStart) / EXIT_HOLD_MS)
+    exitAngle.value = ratio * 360
+    if (ratio >= 1) {
+      exitRaf = undefined
+      exitHolding.value = false
+      exitAngle.value = 0
+      emit('exit')
+      return
+    }
+    exitRaf = window.requestAnimationFrame(step)
+  }
+  exitRaf = window.requestAnimationFrame(step)
+}
+
+function cancelExitHold(): void {
+  clearExitHold()
 }
 </script>
 
@@ -466,6 +526,8 @@ function exit(): void {
 }
 
 .exit-btn {
+  position: relative;
+  overflow: visible;
   flex: 0 0 auto;
   min-width: clamp(38px, calc(var(--u) * 4.2), 46px);
   width: clamp(38px, calc(var(--u) * 4.2), 46px);
@@ -480,6 +542,21 @@ function exit(): void {
 .exit-btn:hover {
   opacity: 1;
   background: rgba(255, 255, 255, 0.08);
+}
+
+.exit-btn.is-holding {
+  opacity: 1;
+  background: rgba(255, 138, 31, 0.12);
+}
+
+.exit-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(#ff8a1f var(--exit-angle, 0deg), transparent 0deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
 }
 
 /* ---------- 主体 ---------- */
