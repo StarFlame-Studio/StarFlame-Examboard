@@ -164,6 +164,50 @@
       </div>
     </section>
 
+    <section aria-labelledby="reminder-settings-title" class="settings-section">
+      <header class="section-head">
+        <div class="section-heading">
+          <span aria-hidden="true" class="section-icon"><v-icon icon="mdi-bell-ring-outline" size="20" /></span>
+          <div>
+            <h2 id="reminder-settings-title">提醒</h2>
+            <p>考试结束前的语音提醒</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="card-grid">
+        <article class="setting-card" aria-labelledby="end-reminder-title">
+          <header class="card-head">
+            <v-icon icon="mdi-bell-alert-outline" size="18" />
+            <h3 id="end-reminder-title">结束前 15 分钟</h3>
+            <span>每个科目</span>
+          </header>
+
+          <div class="tile-grid">
+            <div class="setting-tile tile-full">
+              <div class="tile-top">
+                <span class="tile-label">语音提醒</span>
+                <v-switch v-model="settings.endVoiceReminder" color="primary" density="compact" hide-details inset />
+              </div>
+              <p class="tile-desc">距离每个科目考试结束还有 15 分钟时，先「滴」一声，再播放「离考试结束还有 15 分钟」的语音</p>
+            </div>
+
+            <div class="setting-tile tile-full">
+              <div class="tile-top">
+                <span class="tile-label">提醒音量</span>
+                <span class="tile-value num">{{ settings.endVoiceVolume }}%</span>
+              </div>
+              <v-slider v-model="settings.endVoiceVolume" :max="100" :min="0" :step="5" color="primary" density="compact" hide-details thumb-size="28" />
+              <div class="row-actions">
+                <v-btn size="small" variant="text" prepend-icon="mdi-volume-high" @click="previewEndVoice">试听</v-btn>
+              </div>
+              <p class="tile-desc">首次使用需先点击页面任意位置，浏览器才允许播放声音</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section aria-labelledby="time-settings-title" class="settings-section">
       <header class="section-head">
         <div class="section-heading">
@@ -316,6 +360,7 @@ import {
   syncState,
   syncStatusLabel,
 } from '@/lib/serverTime'
+import { playEndVoiceReminder } from '@/lib/endReminder'
 
 const emit = defineEmits<{ back: []; preview: [] }>()
 
@@ -424,6 +469,10 @@ function playBell(): void {
   } catch {
     /* 浏览器拒绝音频时静默 */
   }
+}
+
+function previewEndVoice(): void {
+  playEndVoiceReminder(settings.endVoiceVolume)
 }
 
 function flushSettings(): void {

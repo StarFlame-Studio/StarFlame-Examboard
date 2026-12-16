@@ -15,6 +15,26 @@ export function primeChime(): void {
   if (audio && audio.state === 'suspended') void audio.resume().catch(() => {})
 }
 
+/** 单声提示音（滴），volume 0–1 */
+export function playDing(volume = 1): void {
+  const audio = context()
+  if (!audio) return
+  const level = Math.min(1, Math.max(0, volume))
+  if (!level) return
+  if (audio.state === 'suspended') void audio.resume().catch(() => {})
+  const at = audio.currentTime + 0.02
+  const osc = audio.createOscillator()
+  const gain = audio.createGain()
+  osc.type = 'sine'
+  osc.frequency.value = 1000
+  gain.gain.setValueAtTime(0.0001, at)
+  gain.gain.exponentialRampToValueAtTime(0.25 * level, at + 0.015)
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.22)
+  osc.connect(gain).connect(audio.destination)
+  osc.start(at)
+  osc.stop(at + 0.25)
+}
+
 /** 两声上行的柔和提示音 */
 export function playChime(): void {
   const audio = context()

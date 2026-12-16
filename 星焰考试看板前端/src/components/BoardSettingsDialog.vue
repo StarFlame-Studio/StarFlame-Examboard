@@ -147,6 +147,40 @@
           </div>
         </section>
 
+        <section class="settings-group" aria-labelledby="bs-remind-title">
+          <h3 id="bs-remind-title"><v-icon icon="mdi-bell-ring-outline" size="16" /> 提醒</h3>
+
+          <div class="group-grid">
+            <div class="tile">
+              <div class="tile-top">
+                <span class="tile-label">结束前 15 分钟语音提醒</span>
+                <v-switch v-model="settings.endVoiceReminder" color="primary" density="compact" hide-details inset />
+              </div>
+              <p class="tile-desc">每个科目结束前 15 分钟先「滴」一声，再播放语音提醒</p>
+            </div>
+
+            <div class="tile">
+              <div class="tile-top">
+                <span class="tile-label">提醒音量</span>
+                <span class="tile-value num">{{ settings.endVoiceVolume }}%</span>
+              </div>
+              <v-slider
+                v-model="settings.endVoiceVolume"
+                :max="100"
+                :min="0"
+                :step="5"
+                color="primary"
+                density="compact"
+                hide-details
+              />
+              <div class="row-actions">
+                <v-btn size="small" variant="text" prepend-icon="mdi-volume-high" @click="previewEndVoice">试听</v-btn>
+              </div>
+              <p class="tile-desc">首次使用需先点击页面任意位置才会出声</p>
+            </div>
+          </div>
+        </section>
+
         <section class="settings-group" aria-labelledby="bs-time-title">
           <h3 id="bs-time-title"><v-icon icon="mdi-clock-check-outline" size="16" /> 时间同步</h3>
 
@@ -247,6 +281,7 @@ import {
   resetSettings,
   settings,
 } from '@/lib/settings'
+import { playEndVoiceReminder } from '@/lib/endReminder'
 import {
   formatClock,
   lastSyncText,
@@ -348,6 +383,10 @@ function playBell(): void {
   } catch {
     /* 浏览器拒绝音频时静默 */
   }
+}
+
+function previewEndVoice(): void {
+  playEndVoiceReminder(settings.endVoiceVolume)
 }
 
 function flushSettings(): void {

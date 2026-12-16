@@ -22,6 +22,10 @@ export interface BoardSettings {
   hdrHighlight: boolean
   /** 彩色提醒亮起时播放铃声 */
   reminderBell: boolean
+  /** 考试结束前 15 分钟语音提醒（默认关闭） */
+  endVoiceReminder: boolean
+  /** 语音提醒音量，百分比 0–100 */
+  endVoiceVolume: number
   /** 退出看板后自动重回（仅网站保持打开时生效） */
   reenterEnabled: boolean
   /** 自动重回的等待时间，分钟 1–60 */
@@ -59,6 +63,8 @@ const DEFAULT_SETTINGS: BoardSettings = {
   density: 'compact',
   hdrHighlight: false,
   reminderBell: false,
+  endVoiceReminder: false,
+  endVoiceVolume: 80,
   reenterEnabled: true,
   reenterMinutes: 10,
   ntpServer: 'ntp.aliyun.com',
@@ -103,6 +109,8 @@ function normalize(raw: Partial<BoardSettings> | null | undefined): BoardSetting
     density,
     hdrHighlight: Boolean(source.hdrHighlight),
     reminderBell: Boolean(source.reminderBell),
+    endVoiceReminder: Boolean(source.endVoiceReminder),
+    endVoiceVolume: clampNumber(source.endVoiceVolume, 0, 100, DEFAULT_SETTINGS.endVoiceVolume, 5),
     reenterEnabled: source.reenterEnabled === undefined ? DEFAULT_SETTINGS.reenterEnabled : Boolean(source.reenterEnabled),
     reenterMinutes: clampNumber(source.reenterMinutes, 1, 60, DEFAULT_SETTINGS.reenterMinutes, 1),
     ntpServer: readString(source.ntpServer).slice(0, 100) || DEFAULT_SETTINGS.ntpServer,

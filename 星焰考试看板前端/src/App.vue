@@ -19,6 +19,7 @@ import { loadConfigs, getActiveId, getActiveConfig } from '@/lib/store'
 import type { ExamConfigRecord } from '@/lib/types'
 import { startTimeSync } from '@/lib/serverTime'
 import { primeChime } from '@/lib/chime'
+import { primeEndReminder } from '@/lib/endReminder'
 import { settings } from '@/lib/settings'
 import { armReenter, cancelReenter, examInProgress, resumeReenter } from '@/lib/reenter'
 
@@ -138,6 +139,7 @@ const activeConfig = computed(() => {
 
 function unlockChime(): void {
   primeChime()
+  primeEndReminder()
   window.removeEventListener('pointerdown', unlockChime)
 }
 

@@ -153,6 +153,7 @@ import { clockParts, dateText, durationText, pad2, weekdayText } from '@/lib/clo
 import { examNow, serverNow, timeSourceLabel } from '@/lib/serverTime'
 import { settings } from '@/lib/settings'
 import { playChime } from '@/lib/chime'
+import { END_REMINDER_LEAD_MS, playEndVoiceReminder } from '@/lib/endReminder'
 import { autoScroll as vAutoScroll } from '@/lib/autoScroll'
 import { autoScaleForViewport } from '@/lib/resolution'
 
@@ -183,7 +184,9 @@ onMounted(() => {
   tick = window.setInterval(() => {
     now.value = serverNow()
     examTime.value = examNow()
+    checkEndReminder()
   }, 1000)
+  checkEndReminder()
   window.addEventListener('resize', syncViewport)
   window.addEventListener('orientationchange', syncViewport)
 })
@@ -220,6 +223,29 @@ const screenStyle = computed<Record<string, string>>(() => {
 })
 
 const schedule = computed(() => buildSchedule(props.config, examTime.value.getTime()))
+
+/** 已提醒过的场次（科目名 + 结束时间），避免同一场重复播放 */
+const remindedKeys = new Set<string>()
+/** 允许的判定窗口：正常每秒命中；休眠或标签页被节流后，1 分钟内仍补播 */
+const END_REMINDER_WINDOW_MS = 60 * 1000
+
+/** 距每个科目结束还有 15 分钟时，播放一次“滴”+语音提醒 */
+function checkEndReminder(): void {
+  if (!settings.endVoiceReminder) return
+  const ts = examTime.value.getTime()
+  for (const day of schedule.value.days) {
+    for (const row of day.rows) {
+      const remain = row.endTs - ts
+      if (remain <= 0 || remain > END_REMINDER_LEAD_MS) continue
+      if (remain <= END_REMINDER_LEAD_MS - END_REMINDER_WINDOW_MS) continue
+      const key = row.name + '|' + row.endTs
+      if (remindedKeys.has(key)) continue
+      remindedKeys.add(key)
+      playEndVoiceReminder(settings.endVoiceVolume)
+      return
+    }
+  }
+}
 
 watch(
   () => schedule.value.current?.name ?? '',
