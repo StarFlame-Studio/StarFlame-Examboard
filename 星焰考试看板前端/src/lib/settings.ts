@@ -64,7 +64,7 @@ const DEFAULT_SETTINGS: BoardSettings = {
   hdrHighlight: false,
   reminderBell: false,
   endVoiceReminder: false,
-  endVoiceVolume: 80,
+  endVoiceVolume: 50,
   reenterEnabled: true,
   reenterMinutes: 10,
   ntpServer: 'ntp.aliyun.com',

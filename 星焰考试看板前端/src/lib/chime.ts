@@ -29,10 +29,10 @@ export function playDing(volume = 1): void {
   osc.frequency.value = 1000
   gain.gain.setValueAtTime(0.0001, at)
   gain.gain.exponentialRampToValueAtTime(0.25 * level, at + 0.015)
-  gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.22)
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.5)
   osc.connect(gain).connect(audio.destination)
   osc.start(at)
-  osc.stop(at + 0.25)
+  osc.stop(at + 0.52)
 }
 
 /** 两声上行的柔和提示音 */
