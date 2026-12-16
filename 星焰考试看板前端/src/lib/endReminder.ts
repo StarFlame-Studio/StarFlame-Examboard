@@ -9,7 +9,7 @@ import { playDing } from './chime'
 export const END_REMINDER_LEAD_MS = 15 * 60 * 1000
 
 const VOICE_FILE = 'reminders/exam-end-15min.mp3'
-const DING_TO_VOICE_DELAY_MS = 1150
+const DING_TO_VOICE_DELAY_MS = 900
 
 let voice: HTMLAudioElement | null = null
 let unlocked = false

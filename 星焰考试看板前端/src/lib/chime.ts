@@ -27,8 +27,8 @@ export function playDing(volume = 1): void {
   const gain = audio.createGain()
   gain.gain.setValueAtTime(0.0001, at)
   gain.gain.exponentialRampToValueAtTime(0.55 * level, at + 0.01)
-  gain.gain.setValueAtTime(0.55 * level, at + 0.8)
-  gain.gain.exponentialRampToValueAtTime(0.0001, at + 1.0)
+  gain.gain.setValueAtTime(0.55 * level, at + 0.55)
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.75)
   gain.connect(audio.destination)
   for (const [freq, levelMul] of [[1000, 1], [2000, 0.25]] as const) {
     const osc = audio.createOscillator()
@@ -38,7 +38,7 @@ export function playDing(volume = 1): void {
     partial.gain.value = levelMul
     osc.connect(partial).connect(gain)
     osc.start(at)
-    osc.stop(at + 1.02)
+    osc.stop(at + 0.77)
   }
 }
 
