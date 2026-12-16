@@ -161,9 +161,7 @@
             <span class="ef-end num">{{ item.endText }} 结束</span>
           </li>
         </ul>
-        <v-btn class="end-fullscreen-btn" color="primary" size="large" prepend-icon="mdi-check" @click="dismissFullscreen">
-          知道了
-        </v-btn>
+        <p class="end-fullscreen-hint">5 秒后自动关闭</p>
       </div>
     </div>
   </div>
@@ -219,6 +217,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   if (tick) window.clearInterval(tick)
+  if (fullscreenCloseTimer !== undefined) window.clearTimeout(fullscreenCloseTimer)
   clearExitHold()
   window.removeEventListener('resize', syncViewport)
   window.removeEventListener('orientationchange', syncViewport)
@@ -267,8 +266,16 @@ function endClockText(endTs: number): string {
   return pad2(d.getHours()) + ':' + pad2(d.getMinutes())
 }
 
-function dismissFullscreen(): void {
-  fullscreenReminders.value = []
+/** 全屏提醒自动关闭计时器：5 秒后无需任何操作自动收起 */
+const FULLSCREEN_AUTO_CLOSE_MS = 5000
+let fullscreenCloseTimer: number | undefined
+
+function scheduleFullscreenClose(): void {
+  if (fullscreenCloseTimer !== undefined) window.clearTimeout(fullscreenCloseTimer)
+  fullscreenCloseTimer = window.setTimeout(() => {
+    fullscreenReminders.value = []
+    fullscreenCloseTimer = undefined
+  }, FULLSCREEN_AUTO_CLOSE_MS)
 }
 
 /** 距每个科目结束还有 15 分钟时：全屏弹出提醒 / 播放一次“滴”+语音 */
@@ -289,6 +296,7 @@ function checkEndReminder(): void {
           ...fullscreenReminders.value,
           { key, name: row.name, endText: endClockText(row.endTs) },
         ]
+        scheduleFullscreenClose()
       }
       if (settings.endVoiceReminder && !voicePlayed) {
         voicePlayed = true
@@ -1282,5 +1290,12 @@ function cancelExitHold(): void {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 2px;
+}
+
+.end-fullscreen-hint {
+  margin: 0;
+  font-size: 14px;
+  color: #94a3b8;
+  letter-spacing: 1px;
 }
 </style>
