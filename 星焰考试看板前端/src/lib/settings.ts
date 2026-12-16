@@ -18,8 +18,6 @@ export interface BoardSettings {
   clockScale: number
   /** 信息区域密度 */
   density: Density
-  /** 放大「当前考试信息」卡片的主要文字 */
-  largeExamInfo: boolean
   /** 提醒文字启用 P3 HDR 高亮（显示器支持时） */
   hdrHighlight: boolean
   /** 彩色提醒亮起时播放铃声 */
@@ -58,8 +56,7 @@ const DEFAULT_SETTINGS: BoardSettings = {
   uiScale: 100,
   bigClock: false,
   clockScale: 1.25,
-  density: 'standard',
-  largeExamInfo: false,
+  density: 'compact',
   hdrHighlight: false,
   reminderBell: false,
   reenterEnabled: true,
@@ -104,7 +101,6 @@ function normalize(raw: Partial<BoardSettings> | null | undefined): BoardSetting
     bigClock: Boolean(source.bigClock),
     clockScale: clampNumber(source.clockScale, 0.8, 2, DEFAULT_SETTINGS.clockScale, 0.05),
     density,
-    largeExamInfo: Boolean(source.largeExamInfo),
     hdrHighlight: Boolean(source.hdrHighlight),
     reminderBell: Boolean(source.reminderBell),
     reenterEnabled: source.reenterEnabled === undefined ? DEFAULT_SETTINGS.reenterEnabled : Boolean(source.reenterEnabled),

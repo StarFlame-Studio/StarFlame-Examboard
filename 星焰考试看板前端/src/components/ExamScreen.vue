@@ -1,7 +1,7 @@
 <template>
   <div
     class="exam-screen v-theme--dark"
-    :class="['density-' + settings.density, { 'is-big-clock': settings.bigClock, 'is-large-info': settings.largeExamInfo, 'is-high-scale': highScale, 'is-hdr': settings.hdrHighlight && supportsP3 }]"
+    :class="['density-' + settings.density, { 'is-big-clock': settings.bigClock, 'is-high-scale': highScale, 'is-hdr': settings.hdrHighlight && supportsP3 }]"
     :style="screenStyle"
   >
     <div class="screen-scale">
@@ -744,7 +744,6 @@ function exit(): void {
   }
 }
 
-/* 考试信息大字号 */
 .room-chip {
   border-color: rgba(255, 138, 61, 0.35);
   color: #ffc9a3;
@@ -759,22 +758,6 @@ function exit(): void {
   .exam-screen.is-hdr .notice-text {
     color: color(display-p3 1 1 1);
   }
-}
-
-.is-large-info .kv dd {
-  font-size: calc((clamp(17px, calc(var(--u) * 2.55), 30px)) * var(--type-boost));
-}
-
-.is-large-info .kv .kv-strong {
-  font-size: calc((clamp(20px, calc(var(--u) * 3.1), 37px)) * var(--type-boost));
-}
-
-.is-high-scale.is-large-info .kv dd {
-  font-size: calc((clamp(15px, calc(var(--u) * 2.15), 25px)) * var(--type-boost));
-}
-
-.is-high-scale.is-large-info .kv .kv-strong {
-  font-size: calc((clamp(17px, calc(var(--u) * 2.6), 30px)) * var(--type-boost));
 }
 
 .is-high-scale .srow {

@@ -105,14 +105,6 @@
 
             <div class="setting-tile tile-full">
               <div class="tile-top">
-                <span class="tile-label">考试信息大字号</span>
-                <v-switch v-model="settings.largeExamInfo" color="primary" density="compact" hide-details inset />
-              </div>
-              <p class="tile-desc">放大当前考试信息的主要文字</p>
-            </div>
-
-            <div class="setting-tile tile-full">
-              <div class="tile-top">
                 <span class="tile-label">HDR 高亮提醒</span>
                 <v-switch v-model="settings.hdrHighlight" color="primary" density="compact" hide-details inset />
               </div>
@@ -343,7 +335,7 @@ const dateLine = computed(() => {
   return date.getFullYear() + '/' + String(date.getMonth() + 1).padStart(2, '0') + '/' + String(date.getDate()).padStart(2, '0') + ' ' + week
 })
 
-const densityLabel = computed(() => DENSITY_OPTIONS.find((item) => item.value === settings.density)?.label ?? '标准')
+const densityLabel = computed(() => DENSITY_OPTIONS.find((item) => item.value === settings.density)?.label ?? '最紧凑')
 
 const offsetText = computed(() => {
   const manual = settings.timeOffsetSec
