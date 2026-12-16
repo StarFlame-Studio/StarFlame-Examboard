@@ -127,7 +127,7 @@
             <span>该配置还没有考试安排</span>
           </div>
           <div v-else class="list-body" :style="{ '--rows': String(flatRows.length) }">
-            <div v-for="row in flatRows" :key="row.startTs" class="srow" :class="'is-' + row.status">
+            <div v-for="row in flatRows" :key="row.startTs" class="srow" :class="['is-' + row.status, { 'is-next': row.status === 'starting' && !schedule.current }]">
               <span class="s-date num" v-auto-scroll>{{ row.showDate ? row.date : '' }}</span>
               <span class="s-name" :title="row.name" v-auto-scroll>{{ row.name }}</span>
               <span class="s-time num" v-auto-scroll>{{ row.range }}</span>
@@ -415,6 +415,8 @@ const emptyIconSize = computed(() => Math.round(vmin.value * 0.07))
 
 function tagOf(row: { status: string }): string {
   if (row.status === 'now') return '进行中'
+  if (row.status === 'ending') return '即将结束'
+  if (row.status === 'starting') return '即将开始'
   if (row.status === 'next') return '下一场'
   if (row.status === 'past') return '已结束'
   return '未开始'
@@ -1032,7 +1034,8 @@ function cancelExitHold(): void {
   container-type: size;
 }
 
-.srow.is-now {
+.srow.is-now,
+.srow.is-ending {
   background: rgba(244, 81, 30, 0.14);
   border-color: rgba(255, 122, 47, 0.35);
 }
@@ -1097,7 +1100,8 @@ function cancelExitHold(): void {
   white-space: nowrap;
 }
 
-.srow.is-now .s-tag {
+.srow.is-now .s-tag,
+.srow.is-ending .s-tag {
   color: #fff;
   border-color: transparent;
   background: linear-gradient(100deg, #d63f0c 0%, #b8450c 100%);

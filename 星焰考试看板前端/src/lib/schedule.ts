@@ -7,7 +7,7 @@ export interface ScheduleRow {
   startTs: number
   endTs: number
   timeText: string
-  status: 'past' | 'now' | 'next' | 'upcoming'
+  status: 'past' | 'now' | 'ending' | 'next' | 'starting' | 'upcoming'
   /** 与当前时刻的差值（ms）：未开始为正，进行中为距离结束 */
   remain: number
 }
@@ -28,6 +28,9 @@ export interface ScheduleModel {
   allPast: boolean
   firstStart: number | null
 }
+
+/** 开始前 / 结束前多久进入「即将开始 / 即将结束」状态 */
+export const SOON_WINDOW_MS = 15 * 60 * 1000
 
 export function buildSchedule(config: ExamConfigData | null, nowTs: number): ScheduleModel {
   const rows: ScheduleRow[] = []
@@ -55,15 +58,20 @@ export function buildSchedule(config: ExamConfigData | null, nowTs: number): Sch
       row.status = 'past'
       row.remain = nowTs - row.endTs
     } else if (nowTs >= row.startTs) {
-      row.status = 'now'
       row.remain = row.endTs - nowTs
-    } else if (next && row === next && !current) {
-      // 有科目正在进行时不高亮下一科目；当前科目结束后再高亮
-      row.status = 'next'
-      row.remain = row.startTs - nowTs
+      // 距结束不足 15 分钟：即将结束
+      row.status = row.remain <= SOON_WINDOW_MS ? 'ending' : 'now'
     } else {
-      row.status = 'upcoming'
       row.remain = row.startTs - nowTs
+      if (row.remain <= SOON_WINDOW_MS) {
+        // 距开始不足 15 分钟：即将开始
+        row.status = 'starting'
+      } else if (next && row === next && !current) {
+        // 有科目正在进行时不高亮下一科目；当前科目结束后再高亮
+        row.status = 'next'
+      } else {
+        row.status = 'upcoming'
+      }
     }
   }
 
