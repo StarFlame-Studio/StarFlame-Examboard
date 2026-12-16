@@ -17,6 +17,11 @@
         </span>
       </div>
 
+      <div class="bar-right" aria-label="考场">
+        <span v-if="roomText" class="bar-chip room-chip">
+          考场 <span class="bar-chip-text" v-auto-scroll>{{ roomText }}</span>
+        </span>
+      </div>
     </header>
 
     <div class="screen-body">
@@ -67,9 +72,6 @@
           </section>
 
           <div class="corner-chips" aria-label="看板状态">
-            <span v-if="roomText" class="bar-chip room-chip">
-              考场 <span class="bar-chip-text" v-auto-scroll>{{ roomText }}</span>
-            </span>
             <span class="bar-chip" :title="'时间来源：' + sourceLabel">
               <v-icon :size="chipIconSize">mdi-clock-check-outline</v-icon>
               <span class="bar-chip-text" v-auto-scroll>{{ sourceLabel }}</span>
@@ -386,6 +388,19 @@ function exit(): void {
   align-items: center;
   gap: clamp(9px, calc(var(--uvw) * 1), 16px);
   min-width: 0;
+}
+
+.bar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, calc(var(--uvw) * 0.8), 12px);
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.bar-right .room-chip {
+  max-width: calc(var(--uvw) * 30);
 }
 
 .brand-badge {
