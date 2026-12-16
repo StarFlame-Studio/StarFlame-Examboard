@@ -12,17 +12,13 @@ export interface BoardSettings {
   defaultRoom: string
   /** 界面缩放，百分比 50–200 */
   uiScale: number
-  /** 大时钟模式：隐藏时钟右侧提示，仅保留放大的时间 */
-  bigClock: boolean
-  /** 大时钟字号倍数 0.8–2 */
-  clockScale: number
   /** 信息区域密度 */
   density: Density
   /** 提醒文字启用 P3 HDR 高亮（显示器支持时） */
   hdrHighlight: boolean
   /** 彩色提醒亮起时播放铃声 */
   reminderBell: boolean
-  /** 考试结束前 15 分钟语音提醒（默认关闭） */
+  /** 考试结束前 15 分钟语音提醒（默认开启） */
   endVoiceReminder: boolean
   /** 考试结束前 15 分钟全屏提醒（默认开启） */
   endFullscreenReminder: boolean
@@ -60,12 +56,10 @@ export const DENSITY_OPTIONS: Array<{ value: Density; label: string }> = [
 const DEFAULT_SETTINGS: BoardSettings = {
   defaultRoom: '',
   uiScale: 100,
-  bigClock: false,
-  clockScale: 1.25,
   density: 'compact',
   hdrHighlight: false,
   reminderBell: false,
-  endVoiceReminder: false,
+  endVoiceReminder: true,
   endFullscreenReminder: true,
   endVoiceVolume: 50,
   reenterEnabled: true,
@@ -107,8 +101,6 @@ function normalize(raw: Partial<BoardSettings> | null | undefined): BoardSetting
   return {
     defaultRoom: readString(source.defaultRoom).slice(0, 12),
     uiScale: clampNumber(source.uiScale, 50, 200, DEFAULT_SETTINGS.uiScale, 5),
-    bigClock: Boolean(source.bigClock),
-    clockScale: clampNumber(source.clockScale, 0.8, 2, DEFAULT_SETTINGS.clockScale, 0.05),
     density,
     hdrHighlight: Boolean(source.hdrHighlight),
     reminderBell: Boolean(source.reminderBell),
@@ -132,7 +124,12 @@ export const settings = reactive<BoardSettings>(normalize(readStored()))
 function readStored(): Partial<BoardSettings> | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    return raw ? (JSON.parse(raw) as Partial<BoardSettings>) : null
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as Partial<BoardSettings> & { version?: number }
+    if (!parsed || typeof parsed !== 'object') return null
+    // 旧版默认关闭语音提醒；升级后统一按新默认开启（保存过 v2 设置后以用户选择为准）
+    if (parsed.version !== 2) parsed.endVoiceReminder = true
+    return parsed
   } catch {
     return null
   }
@@ -185,7 +182,7 @@ export function effectiveTimeOffsetSec(now = new Date()): number {
 export function persistSettings(): void {
   normalizeAutoOffsetWindow()
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...settings, version: 2 }))
   } catch {
     /* 隐私模式或空间不足时忽略，当前会话仍然生效 */
   }

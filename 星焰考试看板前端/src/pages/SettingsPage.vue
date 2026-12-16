@@ -55,32 +55,6 @@
               <p class="tile-desc">看板会按屏幕分辨率自动适配默认缩放（4K 为 140%），此处可在此基础上再手动调整</p>
             </div>
 
-            <div class="setting-tile tile-full">
-              <div class="tile-top">
-                <span class="tile-label">大时钟模式</span>
-                <v-switch v-model="settings.bigClock" color="primary" density="compact" hide-details inset />
-              </div>
-              <p class="tile-desc">隐藏时钟右侧提示，仅保留更大的时间</p>
-            </div>
-
-            <div class="setting-tile tile-full" :class="{ 'is-muted': !settings.bigClock }">
-              <div class="tile-top">
-                <span class="tile-label">大时钟字号</span>
-                <span class="tile-value num">{{ settings.clockScale.toFixed(2) }}×</span>
-              </div>
-              <v-slider
-                v-model="settings.clockScale"
-                :disabled="!settings.bigClock"
-                :max="2"
-                :min="0.8"
-                :step="0.05"
-                color="primary"
-                density="compact"
-                hide-details
-                thumb-size="28"
-              />
-              <p class="tile-desc">仅在大时钟模式下生效</p>
-            </div>
           </div>
         </article>
 
@@ -430,7 +404,7 @@ function signedBy(value: number): string {
   return signed(value) + ' 秒'
 }
 
-function step(field: 'timeOffsetSec' | 'autoOffsetSec' | 'syncIntervalMin' | 'uiScale' | 'clockScale', delta: number): void {
+function step(field: 'timeOffsetSec' | 'autoOffsetSec' | 'syncIntervalMin' | 'uiScale', delta: number): void {
   const min = field === 'syncIntervalMin' ? 5 : field === 'timeOffsetSec' ? -1800 : field === 'autoOffsetSec' ? -60 : field === 'uiScale' ? 50 : 0.8
   const max = field === 'syncIntervalMin' ? 180 : field === 'timeOffsetSec' ? 1800 : field === 'autoOffsetSec' ? 60 : field === 'uiScale' ? 200 : 2
   const value = Math.round((Number(settings[field]) + delta) * 100) / 100

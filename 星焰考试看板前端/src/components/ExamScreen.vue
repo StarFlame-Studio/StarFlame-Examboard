@@ -1,7 +1,7 @@
 <template>
   <div
     class="exam-screen v-theme--dark"
-    :class="['density-' + settings.density, { 'is-big-clock': settings.bigClock, 'is-high-scale': highScale, 'is-hdr': settings.hdrHighlight && supportsP3 }]"
+    :class="['density-' + settings.density, { 'is-high-scale': highScale, 'is-hdr': settings.hdrHighlight && supportsP3 }]"
     :style="screenStyle"
   >
     <div class="screen-scale">
@@ -244,7 +244,7 @@ const screenStyle = computed<Record<string, string>>(() => {
     '--ui-scale': String(scale),
     '--ui-inv': String(1 / scale),
     '--res-inv': String(1 / resolutionScale.value),
-    '--clock-scale': String(settings.bigClock ? settings.clockScale : 1),
+    '--clock-scale': '1',
   }
 })
 
