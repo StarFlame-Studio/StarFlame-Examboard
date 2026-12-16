@@ -79,10 +79,9 @@
             <v-btn
               class="exit-btn"
               :class="{ 'is-holding': exitHolding }"
-              icon="mdi-fullscreen-exit"
               variant="text"
-              aria-label="长按 3 秒退出全屏"
-              title="长按 3 秒退出全屏"
+              aria-label="长按 2 秒退出全屏"
+              title="长按 2 秒退出全屏"
               @pointerdown="startExitHold"
               @pointerup="cancelExitHold"
               @pointerleave="cancelExitHold"
@@ -94,6 +93,7 @@
               @blur="cancelExitHold"
               @contextmenu.prevent
             >
+              <v-icon icon="mdi-fullscreen-exit" />
               <span
                 v-if="exitHolding"
                 class="exit-ring"
@@ -323,7 +323,7 @@ function tagOf(row: { status: string }): string {
   return '未开始'
 }
 
-const EXIT_HOLD_MS = 3000
+const EXIT_HOLD_MS = 2000
 const exitHolding = ref(false)
 const exitAngle = ref(0)
 let exitRaf: number | undefined
