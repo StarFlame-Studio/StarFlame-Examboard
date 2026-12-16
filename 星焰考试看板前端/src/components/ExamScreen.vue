@@ -72,10 +72,6 @@
           </section>
 
           <div class="corner-chips" aria-label="看板状态">
-            <span class="bar-chip" :title="'时间来源：' + sourceLabel">
-              <v-icon :size="chipIconSize">mdi-clock-check-outline</v-icon>
-              <span class="bar-chip-text" v-auto-scroll>{{ sourceLabel }}</span>
-            </span>
             <v-btn
               class="exit-btn"
               :class="{ 'is-holding': exitHolding }"
@@ -101,6 +97,19 @@
                 aria-hidden="true"
               ></span>
             </v-btn>
+            <v-btn
+              class="settings-btn"
+              aria-label="打开看板设置"
+              title="看板设置"
+              variant="text"
+              @click="settingsOpen = true"
+            >
+              <v-icon icon="mdi-cog-outline" />
+            </v-btn>
+            <span class="bar-chip" :title="'时间来源：' + sourceLabel">
+              <v-icon :size="chipIconSize">mdi-clock-check-outline</v-icon>
+              <span class="bar-chip-text" v-auto-scroll>{{ sourceLabel }}</span>
+            </span>
           </div>
         </div>
 
@@ -129,11 +138,14 @@
       </main>
       </div>
     </div>
+
+    <board-settings-dialog v-model="settingsOpen" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import BoardSettingsDialog from '@/components/BoardSettingsDialog.vue'
 import type { ExamConfigData } from '@/lib/types'
 import { buildSchedule } from '@/lib/schedule'
 import type { ScheduleRow } from '@/lib/schedule'
@@ -176,13 +188,6 @@ onMounted(() => {
   window.addEventListener('orientationchange', syncViewport)
 })
 
-watch(
-  () => schedule.value.current?.name ?? '',
-  (name, previous) => {
-    if (name && name !== previous && settings.reminderBell) playChime()
-  },
-)
-
 onBeforeUnmount(() => {
   if (tick) window.clearInterval(tick)
   clearExitHold()
@@ -215,6 +220,13 @@ const screenStyle = computed<Record<string, string>>(() => {
 })
 
 const schedule = computed(() => buildSchedule(props.config, examTime.value.getTime()))
+
+watch(
+  () => schedule.value.current?.name ?? '',
+  (name, previous) => {
+    if (name && name !== previous && settings.reminderBell) playChime()
+  },
+)
 
 const subText = computed(() => {
   const message = props.config?.message?.trim()
@@ -322,6 +334,8 @@ function tagOf(row: { status: string }): string {
   if (row.status === 'past') return '已结束'
   return '未开始'
 }
+
+const settingsOpen = ref(false)
 
 const EXIT_HOLD_MS = 2000
 const exitHolding = ref(false)
@@ -537,6 +551,24 @@ function cancelExitHold(): void {
   color: var(--text-2);
   opacity: 0.85;
   transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.settings-btn {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: clamp(38px, calc(var(--u) * 4.2), 46px);
+  width: clamp(38px, calc(var(--u) * 4.2), 46px);
+  height: clamp(38px, calc(var(--u) * 4.2), 46px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: var(--text-2);
+  opacity: 0.85;
+  transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.settings-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .exit-btn:hover {
