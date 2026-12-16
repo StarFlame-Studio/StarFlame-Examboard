@@ -140,6 +140,32 @@
     </div>
 
     <board-settings-dialog v-model="settingsOpen" />
+
+    <!-- 结束前 15 分钟全屏提醒 -->
+    <div
+      v-if="fullscreenReminders.length"
+      class="end-fullscreen-mask"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="end-fullscreen-title"
+    >
+      <div class="end-fullscreen-card">
+        <div class="end-fullscreen-badge" aria-hidden="true">
+          <v-icon icon="mdi-alarm-light-outline" size="64" />
+        </div>
+        <h2 id="end-fullscreen-title" class="end-fullscreen-title">考试结束提醒</h2>
+        <p class="end-fullscreen-sub">距离考试结束还有 15 分钟</p>
+        <ul class="end-fullscreen-list">
+          <li v-for="item in fullscreenReminders" :key="item.key">
+            <span class="ef-name">{{ item.name }}</span>
+            <span class="ef-end num">{{ item.endText }} 结束</span>
+          </li>
+        </ul>
+        <v-btn class="end-fullscreen-btn" color="primary" size="large" prepend-icon="mdi-check" @click="dismissFullscreen">
+          知道了
+        </v-btn>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -226,13 +252,30 @@ const schedule = computed(() => buildSchedule(props.config, examTime.value.getTi
 
 /** 已提醒过的场次（科目名 + 结束时间），避免同一场重复播放 */
 const remindedKeys = new Set<string>()
+/** 当前全屏显示中的结束提醒（可能同时命中多个科目） */
+interface FullscreenReminderItem {
+  key: string
+  name: string
+  endText: string
+}
+const fullscreenReminders = ref<FullscreenReminderItem[]>([])
 /** 允许的判定窗口：正常每秒命中；休眠或标签页被节流后，1 分钟内仍补播 */
 const END_REMINDER_WINDOW_MS = 60 * 1000
 
-/** 距每个科目结束还有 15 分钟时，播放一次“滴”+语音提醒 */
+function endClockText(endTs: number): string {
+  const d = new Date(endTs)
+  return pad2(d.getHours()) + ':' + pad2(d.getMinutes())
+}
+
+function dismissFullscreen(): void {
+  fullscreenReminders.value = []
+}
+
+/** 距每个科目结束还有 15 分钟时：全屏弹出提醒 / 播放一次“滴”+语音 */
 function checkEndReminder(): void {
-  if (!settings.endVoiceReminder) return
+  if (!settings.endVoiceReminder && !settings.endFullscreenReminder) return
   const ts = examTime.value.getTime()
+  let voicePlayed = false
   for (const day of schedule.value.days) {
     for (const row of day.rows) {
       const remain = row.endTs - ts
@@ -241,8 +284,16 @@ function checkEndReminder(): void {
       const key = row.name + '|' + row.endTs
       if (remindedKeys.has(key)) continue
       remindedKeys.add(key)
-      playEndVoiceReminder(settings.endVoiceVolume)
-      return
+      if (settings.endFullscreenReminder) {
+        fullscreenReminders.value = [
+          ...fullscreenReminders.value,
+          { key, name: row.name, endText: endClockText(row.endTs) },
+        ]
+      }
+      if (settings.endVoiceReminder && !voicePlayed) {
+        voicePlayed = true
+        playEndVoiceReminder(settings.endVoiceVolume)
+      }
     }
   }
 }
@@ -1140,5 +1191,96 @@ function cancelExitHold(): void {
   .brand-heading {
     max-width: calc(var(--uvw) * 62);
   }
+}
+
+/* 结束前 15 分钟全屏提醒 */
+.end-fullscreen-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 35%, rgba(30, 58, 138, 0.55), rgba(2, 6, 23, 0.94) 70%);
+  backdrop-filter: blur(6px);
+}
+.end-fullscreen-card {
+  width: min(720px, 92vw);
+  padding: 40px 44px 32px;
+  border-radius: 24px;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98));
+  box-shadow: 0 0 60px rgba(250, 204, 21, 0.18), 0 24px 80px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  color: #f8fafc;
+  animation: ef-pop 0.28s ease-out;
+}
+@keyframes ef-pop {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.end-fullscreen-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  color: #facc15;
+  background: rgba(250, 204, 21, 0.12);
+  box-shadow: 0 0 36px rgba(250, 204, 21, 0.35);
+  animation: ef-pulse 1.6s ease-in-out infinite;
+}
+@keyframes ef-pulse {
+  0%, 100% { box-shadow: 0 0 24px rgba(250, 204, 21, 0.25); }
+  50% { box-shadow: 0 0 48px rgba(250, 204, 21, 0.55); }
+}
+.end-fullscreen-title {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fde68a;
+}
+.end-fullscreen-sub {
+  margin: 0 0 22px;
+  font-size: clamp(16px, 1.6vw, 20px);
+  color: #cbd5e1;
+}
+.end-fullscreen-list {
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.end-fullscreen-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.ef-name {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  text-align: left;
+}
+.ef-end {
+  font-size: clamp(15px, 1.4vw, 18px);
+  color: #facc15;
+  white-space: nowrap;
+}
+.end-fullscreen-btn {
+  min-width: 180px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 </style>

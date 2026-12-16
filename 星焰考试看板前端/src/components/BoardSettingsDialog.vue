@@ -153,6 +153,14 @@
           <div class="group-grid">
             <div class="tile">
               <div class="tile-top">
+                <span class="tile-label">结束前 15 分钟全屏提醒</span>
+                <v-switch v-model="settings.endFullscreenReminder" color="primary" density="compact" hide-details inset />
+              </div>
+              <p class="tile-desc">距离每个科目结束 15 分钟时全屏弹出，点击「知道了」关闭</p>
+            </div>
+
+            <div class="tile">
+              <div class="tile-top">
                 <span class="tile-label">结束前 15 分钟语音提醒</span>
                 <v-switch v-model="settings.endVoiceReminder" color="primary" density="compact" hide-details inset />
               </div>

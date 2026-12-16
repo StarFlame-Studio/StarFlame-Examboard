@@ -24,6 +24,8 @@ export interface BoardSettings {
   reminderBell: boolean
   /** 考试结束前 15 分钟语音提醒（默认关闭） */
   endVoiceReminder: boolean
+  /** 考试结束前 15 分钟全屏提醒（默认开启） */
+  endFullscreenReminder: boolean
   /** 语音提醒音量，百分比 0–100 */
   endVoiceVolume: number
   /** 退出看板后自动重回（仅网站保持打开时生效） */
@@ -64,6 +66,7 @@ const DEFAULT_SETTINGS: BoardSettings = {
   hdrHighlight: false,
   reminderBell: false,
   endVoiceReminder: false,
+  endFullscreenReminder: true,
   endVoiceVolume: 50,
   reenterEnabled: true,
   reenterMinutes: 10,
@@ -110,6 +113,7 @@ function normalize(raw: Partial<BoardSettings> | null | undefined): BoardSetting
     hdrHighlight: Boolean(source.hdrHighlight),
     reminderBell: Boolean(source.reminderBell),
     endVoiceReminder: Boolean(source.endVoiceReminder),
+    endFullscreenReminder: source.endFullscreenReminder === undefined ? DEFAULT_SETTINGS.endFullscreenReminder : Boolean(source.endFullscreenReminder),
     endVoiceVolume: clampNumber(source.endVoiceVolume, 0, 100, DEFAULT_SETTINGS.endVoiceVolume, 5),
     reenterEnabled: source.reenterEnabled === undefined ? DEFAULT_SETTINGS.reenterEnabled : Boolean(source.reenterEnabled),
     reenterMinutes: clampNumber(source.reenterMinutes, 1, 60, DEFAULT_SETTINGS.reenterMinutes, 1),

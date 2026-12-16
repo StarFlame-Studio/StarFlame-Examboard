@@ -186,6 +186,14 @@
           <div class="tile-grid">
             <div class="setting-tile tile-full">
               <div class="tile-top">
+                <span class="tile-label">全屏提醒</span>
+                <v-switch v-model="settings.endFullscreenReminder" color="primary" density="compact" hide-details inset />
+              </div>
+              <p class="tile-desc">距离每个科目考试结束还有 15 分钟时，全屏弹出提醒，点击「知道了」关闭</p>
+            </div>
+
+            <div class="setting-tile tile-full">
+              <div class="tile-top">
                 <span class="tile-label">语音提醒</span>
                 <v-switch v-model="settings.endVoiceReminder" color="primary" density="compact" hide-details inset />
               </div>
