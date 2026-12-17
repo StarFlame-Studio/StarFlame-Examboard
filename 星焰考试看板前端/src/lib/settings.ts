@@ -61,7 +61,7 @@ const DEFAULT_SETTINGS: BoardSettings = {
   reminderBell: false,
   endVoiceReminder: true,
   endFullscreenReminder: true,
-  endVoiceVolume: 50,
+  endVoiceVolume: 75,
   reenterEnabled: true,
   reenterMinutes: 10,
   ntpServer: 'ntp.aliyun.com',
@@ -129,6 +129,8 @@ function readStored(): Partial<BoardSettings> | null {
     if (!parsed || typeof parsed !== 'object') return null
     // 旧版默认关闭语音提醒；升级后统一按新默认开启（保存过 v2 设置后以用户选择为准）
     if (parsed.version !== 2) parsed.endVoiceReminder = true
+    // v3：语音提醒默认音量由 50% 调整为 75%，旧默认值随之迁移
+    if (parsed.version !== 3 && parsed.endVoiceVolume === 50) parsed.endVoiceVolume = 75
     return parsed
   } catch {
     return null
@@ -182,7 +184,7 @@ export function effectiveTimeOffsetSec(now = new Date()): number {
 export function persistSettings(): void {
   normalizeAutoOffsetWindow()
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...settings, version: 2 }))
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...settings, version: 3 }))
   } catch {
     /* 隐私模式或空间不足时忽略，当前会话仍然生效 */
   }
