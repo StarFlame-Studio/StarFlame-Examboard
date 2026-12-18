@@ -199,8 +199,34 @@ const viewport = ref({
 })
 let tick: number | undefined
 
+/**
+ * 宿主页面（星焰作业板桌面端）可能对整棵页面做 CSS zoom 1.15，iframe 的视口
+ * 会随之缩小，导致全屏看板拿到的 innerWidth/innerHeight 比真实屏幕小，自动分
+ * 辨率缩放就判成低一档。这里在被嵌入时识别这种等比缩放，按屏幕尺寸还原等
+ * 效视口（只用于分辨率/设计稿单位换算，不改宿主页面本身的 CSS zoom）。
+ */
+let hostZoomScale = 1
+function compensateHostZoom(): void {
+  if (hostZoomScale > 1 || window.self === window.top) return
+  const w = window.innerWidth
+  const h = window.innerHeight
+  if (w <= 0 || h <= 0) return
+  const HOST_ZOOM = 1.15
+  const rw = window.screen.width / w
+  const rh = window.screen.height / h
+  const looksZoomed =
+    Math.abs(rw - HOST_ZOOM) < 0.02 || Math.abs(rh - HOST_ZOOM) < 0.02
+  if (looksZoomed) {
+    hostZoomScale = HOST_ZOOM
+  }
+}
+
 function syncViewport(): void {
-  viewport.value = { w: window.innerWidth || 1920, h: window.innerHeight || 1080 }
+  compensateHostZoom()
+  viewport.value = {
+    w: Math.round((window.innerWidth || 1920) * hostZoomScale),
+    h: Math.round((window.innerHeight || 1080) * hostZoomScale),
+  }
 }
 
 onMounted(() => {
